@@ -633,3 +633,11 @@ td bdi {
     text-align: right !important;
   }
 }
+
+@media (max-width: 480px) {
+  .bar nav:has(a[href="/dashboard/system"]) a {
+    flex-direction: column;
+    gap: 3px;
+    padding: 6px 2px;
+  }
+}

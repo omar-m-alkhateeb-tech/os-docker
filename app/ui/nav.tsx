@@ -1,13 +1,13 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, ReceiptText, Users } from "lucide-react";
+import { Activity, LayoutDashboard, ReceiptText, Users } from "lucide-react";
 const links = [
   ["/dashboard", "نظرة عامة", LayoutDashboard],
   ["/dashboard/invoices", "الفواتير", ReceiptText],
   ["/dashboard/customers", "العملاء", Users],
 ] as const;
-export function Nav() {
+export function Nav({ showSystem }: { showSystem: boolean }) {
   const path = usePathname();
   return (
     <nav aria-label="التنقل الرئيسي">
@@ -25,6 +25,16 @@ export function Nav() {
           </Link>
         );
       })}
+      {showSystem && (
+        <Link
+          href="/dashboard/system"
+          prefetch={false}
+          aria-current={path === "/dashboard/system" ? "page" : undefined}
+        >
+          <Activity size={18} />
+          النظام
+        </Link>
+      )}
     </nav>
   );
 }

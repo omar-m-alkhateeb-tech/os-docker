@@ -14,7 +14,14 @@
     "test": "node --test tests/*.test.mjs",
     "local:env": "node scripts/local-env.mjs",
     "local:start": "npm run local:env && docker compose --env-file .env.local up -d --wait && npm run db:setup && npm run dev",
-    "local:stop": "docker compose --env-file .env.local stop"
+    "local:stop": "docker compose --env-file .env.local stop",
+    "os:env": "node scripts/os-env.mjs",
+    "os:up": "npm run os:env && docker compose -p daftari-os --env-file .env.os -f compose.os.yaml up -d --build --wait",
+    "os:down": "docker compose -p daftari-os --env-file .env.os -f compose.os.yaml down",
+    "os:ps": "docker compose -p daftari-os --env-file .env.os -f compose.os.yaml ps",
+    "os:stats": "docker compose -p daftari-os --env-file .env.os -f compose.os.yaml stats --no-stream",
+    "os:logs": "docker compose -p daftari-os --env-file .env.os -f compose.os.yaml logs --tail 50",
+    "os:restart": "docker compose -p daftari-os --env-file .env.os -f compose.os.yaml restart web"
   },
   "dependencies": {
     "@fontsource-variable/vazirmatn": "5.3.1",

@@ -1,0 +1,16 @@
+**
+!app/
+!app/**
+!public/
+!public/**
+!scripts/
+!scripts/setup.mjs
+!scripts/os-env.mjs
+!tests/
+!tests/**
+!next.config.mjs
+!tsconfig.json
+!package.json
+!package-lock.json
+**/.env*
+**/*.log
