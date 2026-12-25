@@ -1,0 +1,30 @@
+databases:
+  - name: daftari-db
+    plan: free
+    region: frankfurt
+    databaseName: daftari
+    user: daftari_user
+    ipAllowList: []
+
+services:
+  - type: web
+    name: daftari
+    runtime: node
+    region: frankfurt
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm run db:setup && npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: daftari-db
+          property: connectionString
+      - key: ADMIN_EMAIL
+        value: "admin@daftari.example"
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: SEED_DEMO
+        value: "true"

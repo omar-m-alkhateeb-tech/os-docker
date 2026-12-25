@@ -1,0 +1,124 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>دفتري | دليل التشغيل والمناقشة</title>
+<style>
+@font-face{font-family:vazir;src:url("node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2");font-weight:100 900}
+@font-face{font-family:vazir;src:url("node_modules/@fontsource-variable/vazirmatn/files/vazirmatn-latin-wght-normal.woff2");font-weight:100 900;unicode-range:U+0000-00ff}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}body{margin:0;background:#eee;font:16px/1.58 vazir,Arial,sans-serif;color:#203f36}
+section{width:210mm;min-height:296.8mm;position:relative;break-after:page;margin:0 auto;background:#fffdf7;padding:13mm 16mm 20mm}
+section:last-of-type{break-after:auto}header,footer{display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#486459}
+header{border-bottom:1px solid #bbccbe;padding-bottom:14px;margin-bottom:23px}
+header span{display:flex;align-items:center;gap:10px;color:#134e3c;font-size:24px;font-weight:900}
+header img{width:34px}footer{position:absolute;bottom:10mm;right:16mm;left:16mm;border-top:1px solid #bbccbe;padding-top:11px}
+h1,h2,p,pre{margin:0}h1{font-size:36px;line-height:1.48;font-weight:900;letter-spacing:-.6px;margin-bottom:10px}
+h2{font-size:21px;color:#14553d;margin:15px 0 4px}p{margin:4px 0 9px}pre{background:#143e33;color:#fbf9eb;padding:13px 19px;border-radius:12px;font:15px/1.5 monospace;direction:ltr;text-align:left;margin:12px 0}
+code,bdi{white-space:nowrap;direction:ltr;unicode-bidi:isolate;font-family:vazir,Arial,sans-serif;font-weight:650}
+figure{margin:15px 0 22px}figure img{width:100%;height:330px;object-fit:cover;object-position:50% 52%;border-radius:18px;display:block}
+aside{background:#fdefcd;border-right:5px solid #e5a834;border-radius:10px;padding:14px 18px;margin:15px 0 0}
+a{color:#0b644c;text-underline-offset:4px}table{border-collapse:collapse;width:100%;margin:16px 0}th,td{border-bottom:1px solid #d4ddd4;text-align:right;padding:8px 8px}
+th{background:#e4ede4;font-size:16px}td{font-size:15.5px}td:first-child{font-weight:800;color:#135b44;white-space:nowrap}td code{color:#506b61;display:block;text-align:right;font-size:14px}
+ul,ol{margin:6px 0 15px;padding-right:24px}li{margin-bottom:6px}li::marker{font-weight:800;color:#196149}
+@media screen{section{margin-block:22px;max-width:100%}pre{overflow:auto}}
+@media screen and (max-width:620px){section{padding:6vw;min-height:0}footer{position:static;margin-top:30px}table{display:block;overflow:auto}h1{font-size:28px}}
+</style></head><body>
+<section>
+<header><span><img src="app/icon.svg" alt="">دفتري</span>دليل التشغيل والمناقشة</header>
+<h1>إدارة الفواتير والعملاء</h1>
+<p>مشروع ويب عربي مبني على تطبيق لوحة التحكم المالية في <bdi>Next.js Learn</bdi>. يعمل بحساب إدارة واحد ويعرض المبالغ بالشيكل.</p>
+<figure><img src="public/palestine.webp" alt="دفتر أمام حقول الزيتون"></figure>
+<h2>تشغيل سريع على جهازك</h2>
+<p>ثبّت <bdi>Node.js 24</bdi> وشغّل <bdi>Docker Desktop</bdi>. فك ضغط المشروع وافتح مجلد <code>daftari</code> في <bdi>VS Code</bdi>. افتح الطرفية داخل المجلد الذي يحتوي على <code>package.json</code> ونفّذ الأمرين بالترتيب.</p>
+<pre>npm ci
+npm run local:start</pre>
+<p>ينشئ الأمر الثاني إعدادات محلية، ويشغّل حاوية لقاعدة البيانات، ثم يجهّز الجداول ويبدأ خادم التطوير. افتح <a href="http://127.0.0.1:3000"><bdi>http://127.0.0.1:3000</bdi></a> بعد ظهور رسالة الجاهزية.</p>
+<aside><b>كيف أدخل؟</b> افتح ملف <code>.env.local</code> الذي أنشأه الأمر. انسخ قيمة <code>ADMIN_EMAIL</code> في حقل البريد وقيمة <code>ADMIN_PASSWORD</code> في حقل كلمة المرور. تتولد كلمة مرور خاصة بجهازك عند الإعداد الأول.</aside>
+<footer><span>التشغيل باستخدام Docker</span><bdi>01 / 05</bdi></footer>
+</section>
+<section>
+<header><span><img src="app/icon.svg" alt="">دفتري</span>قاعدة البيانات المحلية</header>
+<h1>التشغيل عند توفر PostgreSQL</h1>
+<p>إذا كانت لديك قاعدة PostgreSQL محلية، يمكنك اتباع هذه الصفحة وحدها بعد تثبيت Node.js 24. استخدم قاعدة جديدة للمشروع حتى تبقى تجاربك منفصلة عن بياناتك الأخرى.</p>
+<h2>١. أنشئ قاعدة البيانات</h2>
+<p>افتح أداة الاستعلام في pgAdmin واتصل بقاعدة الصيانة <code>postgres</code>، ثم نفّذ الأمر التالي مرة واحدة بصلاحية إنشاء قاعدة.</p>
+<pre>CREATE DATABASE daftari;</pre>
+<h2>٢. جهّز بيانات الاتصال</h2>
+<p>في مجلد المشروع انسخ <code>.env.example</code> إلى <code>.env.local</code>. في Windows تستطيع استخدام PowerShell لتنفيذ هذا الأمر.</p>
+<pre>Copy-Item .env.example .env.local</pre>
+<ul>
+<li>في <code>DATABASE_URL</code> استبدل <code>YOUR_PASSWORD</code> بكلمة مرور مستخدم PostgreSQL. تأكد من المنفذ واسم المستخدم ورمّز الرموز الخاصة داخل الرابط.</li>
+<li>اختر بريد الدخول <code>ADMIN_EMAIL</code> وكلمة مرور للتطبيق من 12 إلى 128 محرفًا في <code>ADMIN_PASSWORD</code>. اجعلها مختلفة عن كلمة مرور القاعدة.</li>
+<li>أبقِ <code>SEED_DEMO=true</code> لتحصل على 8 عملاء و24 فاتورة عند الإعداد الأول.</li>
+</ul>
+<h2>٣. شغّل المشروع</h2>
+<pre>npm ci
+npm run db:setup
+npm run dev</pre>
+<p>افتح <a href="http://127.0.0.1:3000/login"><bdi>http://127.0.0.1:3000/login</bdi></a> وأدخل بيانات حساب التطبيق. لتغييرها لاحقًا، عدّل الملف ثم أعد تنفيذ أمر التهيئة وأعد تشغيل الخادم.</p>
+<aside>إذا ظهر <code>ECONNREFUSED</code> فتأكد من تشغيل خدمة PostgreSQL ومن تطابق المنفذ مع رابط الاتصال. يستخدم إعداد Docker المنفذ 5433، ويستخدم المثال اليدوي 5432.</aside>
+<footer><span>التشغيل دون Docker</span><bdi>02 / 05</bdi></footer>
+</section>
+<section>
+<header><span><img src="app/icon.svg" alt="">دفتري</span>خريطة الوحدات 1–10</header>
+<h1>أين تظهر مفاهيم الدورة في الكود؟</h1>
+<p>افتح الملفات بالترتيب التالي لتتبع بناء الصفحة، ثم انتقال المستخدم منها إلى بياناته. أسماء الملفات في الجدول تبدأ من جذر المشروع.</p>
+<table>
+<tr><th>الوحدة</th><th>ما الذي ستجده في التطبيق؟</th></tr>
+<tr><td>١. البداية</td><td>حزم React وNext.js وأوامر التطوير والبناء والتشغيل.<code>package.json</code></td></tr>
+<tr><td>٢. التنسيق</td><td>تنسيق مشترك للموقع وملف CSS خاص بالصفحة الرئيسية.<code>app/globals.css · app/home.module.css</code></td></tr>
+<tr><td>٣. الصور والخطوط</td><td>تحميل خط محلي وعرض الرسم بأحجام تناسب عرض الشاشة.<code>app/layout.tsx · app/ui/brand.tsx</code></td></tr>
+<tr><td>٤. الصفحات</td><td>شريط مشترك بين صفحة العملاء والفواتير والملخص.<code>app/dashboard/layout.tsx</code></td></tr>
+<tr><td>٥. التنقل</td><td>يغيّر Link المسار ويحدّد usePathname التبويب النشط.<code>app/ui/nav.tsx</code></td></tr>
+<tr><td>٦. قاعدة البيانات</td><td>إنشاء الجداول والعلاقات وإعداد الاتصال الداخلي على Render.<code>scripts/setup.mjs · render.yaml</code></td></tr>
+<tr><td>٧. قراءة البيانات</td><td>جمع الفواتير المدفوعة والمستحقة وربط كل فاتورة بعميل.<code>app/lib/data.ts</code></td></tr>
+<tr><td>٨. العرض</td><td>الرئيسية ثابتة، بينما تستخدم اللوحة جلسة الطلب وبيانات حية.<code>app/page.tsx · app/lib/auth.ts</code></td></tr>
+<tr><td>٩. التحميل التدريجي</td><td>يظهر هيكل مؤقت لكل جزء إلى أن تصبح بياناته جاهزة.<code>app/dashboard/(overview)/page.tsx</code></td></tr>
+<tr><td>١٠. البحث والصفحات</td><td>تُحفظ عبارة البحث والحالة ورقم الصفحة في عنوان الصفحة.<code>app/ui/search.tsx · app/dashboard/invoices/page.tsx</code></td></tr>
+</table>
+<p>راجع <a href="https://nextjs.org/learn/dashboard-app">تطبيق الدورة</a> و<a href="https://nextjs.org/learn/dashboard-app/adding-search-and-pagination">الوحدة العاشرة</a>. أضيفت المصادقة وعمليات تعديل البيانات لاستكمال التطبيق.</p>
+<footer><span>من الواجهة إلى استعلامات الخادم</span><bdi>03 / 05</bdi></footer>
+</section>
+<section>
+<header><span><img src="app/icon.svg" alt="">دفتري</span>فهم الكود واختباره</header>
+<h1>ماذا يحدث عند حفظ فاتورة؟</h1>
+<ol>
+<li>يختار المستخدم العميل والمبلغ وتاريخ الإصدار والحالة في <code>app/ui/forms.tsx</code>. يرسل النموذج القيم إلى <code>saveInvoice</code> في <code>app/lib/actions.ts</code>.</li>
+<li>يتحقق الخادم من الجلسة ومن صحة الحقول ووجود العميل. يحوّل المبلغ من <bdi>120.50</bdi> إلى العدد الصحيح <bdi>12050</bdi> لتجنب أخطاء الكسور عند الجمع.</li>
+<li>يحفظ الاستعلام رقم العميل في <code>customer_id</code>. يرتبط هذا الحقل بمفتاح العميل في جدول <code>customers</code>، فيمكن للعميل امتلاك فواتير متعددة.</li>
+<li>يحدّث الخادم صفحات اللوحة ويعيد المستخدم إلى قائمة الفواتير. يعتمد الرسم على شهر إصدار الفاتورة المدفوعة، ولا يسجل تاريخًا مستقلًا للدفع.</li>
+</ol>
+<h2>تجربة يمكنك عرضها في المناقشة</h2>
+<table><tr><th>الخطوة</th><th>النتيجة التي تتحقق منها</th></tr>
+<tr><td>أضف عميلًا جديدًا</td><td>يزيد عدد العملاء بواحد ويظهر اسمه في نموذج الفاتورة.</td></tr>
+<tr><td>سجّل 120.50 ₪ غير مدفوعة</td><td>يزيد المستحق بالمبلغ نفسه ولا يتغير المحصّل.</td></tr>
+<tr><td>عدّل الحالة إلى مدفوعة</td><td>ينقص المستحق ويزيد المحصّل بالقيمة نفسها.</td></tr>
+<tr><td>ابحث باسم العميل</td><td>تظهر فواتيره ويعود البحث إلى الصفحة الأولى.</td></tr>
+<tr><td>سجّل الخروج</td><td>يُلغى سجل الجلسة ويتطلب فتح اللوحة تسجيل الدخول.</td></tr></table>
+<h2>لماذا نتحقق من الجلسة داخل الخادم؟</h2>
+<p>قد يطلب شخص رابطًا محميًا مباشرة. تفحص الدالة <code>requireUser</code> صلاحية الجلسة قبل الوصول إلى البيانات. يخزّن الخادم بصمة رمز الجلسة وتاريخ انتهائها، وتُحفظ كلمة مرور الحساب على شكل بصمة باستخدام <code>scrypt</code> مع قيمة عشوائية.</p>
+<aside><b>تمرين شخصي</b> غيّر اللون الرئيسي في <code>app/globals.css</code> ثم بدّل أيقونة العملاء في <code>app/ui/nav.tsx</code>. اشرح سبب ظهور التغيير في كل صفحات اللوحة.</aside>
+<footer><span>تتبّع العملية من النموذج إلى الجدول</span><bdi>04 / 05</bdi></footer>
+</section>
+<section>
+<header><span><img src="app/icon.svg" alt="">دفتري</span>خطوات اختيارية للمستقبل</header>
+<h1>كيف تنشر المشروع لاحقًا؟</h1>
+<p>يكفي التشغيل المحلي للمراجعة. إذا قررت النشر، يضم المشروع ملف <code>render.yaml</code> لإنشاء خدمة ويب وقاعدة PostgreSQL في المنطقة نفسها.</p>
+<h2>١. افحص المشروع وارفع الكود</h2>
+<p>أنشئ مستودعًا فارغًا في GitHub. استبدل <code>OWNER</code> و<code>REPO</code> في الأمر أدناه. راجع ناتج <code>git status</code> قبل الحفظ وتأكد من غياب <code>.env.local</code> وأي بيانات خاصة.</p>
+<pre>npm test
+npm run build
+git init -b main
+git add .
+git status
+git commit -m "Build Daftari dashboard"
+git remote add origin https://github.com/OWNER/REPO.git
+git push -u origin main</pre>
+<h2>٢. اربط المستودع بخدمة Render</h2>
+<ol>
+<li>من <a href="https://dashboard.render.com/">لوحة Render</a> اختر <bdi>New → Blueprint</bdi> وحدد المستودع والفرع <code>main</code>. يجب أن يظهر <code>render.yaml</code> في جذر المستودع.</li>
+<li>راجع خطة كل مورد قبل الموافقة. يمرر الملف رابط القاعدة الداخلي إلى <code>DATABASE_URL</code> ويشغّل إعداد الجداول قبل بدء الخادم.</li>
+<li>بعد ظهور <bdi>Live</bdi>، افتح رابط الموقع. بريد التطبيق المحدد للإعداد السحابي هو <code>admin@daftari.example</code>. ستجد كلمة المرور التي ولّدها Render في <code>ADMIN_PASSWORD</code> ضمن قسم <bdi>Environment</bdi> في خدمة الويب.</li>
+</ol>
+<aside>وفق <a href="https://render.com/docs/free">قيود Render المجانية</a> تنتهي قاعدة البيانات بعد 30 يومًا من إنشائها. خطّط لموعد المناقشة واحتفظ بنسخة محلية من البيانات اللازمة.</aside>
+<h2>للمراجعة</h2>
+<p><a href="https://render.com/docs/blueprint-spec">مرجع إعداد Render</a> • <a href="https://nextjs.org/docs/app/guides/authentication">المصادقة في Next.js</a> • <a href="https://nextjs.org/learn/dashboard-app/streaming">التحميل التدريجي</a></p>
+<footer><span>GitHub وRender</span><bdi>05 / 05</bdi></footer>
+</section></body></html>
