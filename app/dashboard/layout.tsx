@@ -14,7 +14,7 @@ export default async function Layout({
       <header className="topbar">
         <div className="container bar">
           <Brand />
-          <Nav />
+          <Nav showSystem={process.env.DAFTARI_OS === "1"} />
           <form action={logout}>
             <button className="outline" title={user.email}>
               <LogOut size={17} />

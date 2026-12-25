@@ -5,7 +5,7 @@ import { redirect } from "next/navigation";
 import { createHash } from "node:crypto";
 import { database } from "./db";
 
-export const cookieName = "daftari_session";
+export const cookieName = process.env.DAFTARI_OS === "1" ? "daftari_os_session" : "daftari_session";
 export function digest(value: string) {
   return createHash("sha256").update(value).digest("hex");
 }

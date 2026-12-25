@@ -1,0 +1,42 @@
+name: daftari-os
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: daftari
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${OS_DB_PASSWORD:?Run npm run os:env}
+    volumes:
+      - os_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "daftari"]
+      interval: 3s
+      timeout: 3s
+      retries: 25
+    cpus: 0.5
+    mem_limit: 384m
+
+  web:
+    build: .
+    init: true
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:${OS_DB_PASSWORD:?Run npm run os:env}@db:5432/daftari
+      ADMIN_EMAIL: ${OS_ADMIN_EMAIL:?Run npm run os:env}
+      ADMIN_PASSWORD: ${OS_ADMIN_PASSWORD:?Run npm run os:env}
+      SEED_DEMO: "true"
+      DAFTARI_OS: "1"
+    ports:
+      - "127.0.0.1:3001:3000"
+    cpus: 1.0
+    mem_limit: 768m
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      start_period: 15s
+      interval: 15s
+      timeout: 5s
+      retries: 5
+volumes:
+  os_data:

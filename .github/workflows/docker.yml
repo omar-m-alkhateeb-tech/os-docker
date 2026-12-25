@@ -1,0 +1,31 @@
+name: Daftari Docker check
+on:
+  push:
+    branches: [os-docker]
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and wait for both services
+        run: npm run os:up
+      - name: Check the login page, process privileges and stored data
+        run: |
+          set -eu
+          npm run os:ps
+          curl -fsS http://127.0.0.1:3001/login >/dev/null
+          compose() { docker compose -p daftari-os --env-file .env.os -f compose.os.yaml "$@"; }
+          test "$(compose exec -T web id -un)" = node
+          compose exec -T web test ! -e /app/.env.os
+          compose exec -T db psql -U postgres -d daftari -v ON_ERROR_STOP=1 -c "UPDATE invoices SET amount=12345 WHERE id=1"
+          npm run os:down
+          compose up -d --wait
+          test "$(compose exec -T db psql -U postgres -d daftari -Atc 'SELECT amount FROM invoices WHERE id=1')" = 12345
+      - name: Stop the test project
+        if: always()
+        run: npm run os:down
